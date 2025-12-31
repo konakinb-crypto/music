@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Мини-игры - GRIDCHIN CLICKER</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="games-container">
+        <!-- Шапка -->
+        <div class="games-header">
+            <button class="back-btn" onclick="window.location.href='../index_game.html'">
+                <i class="fas fa-arrow-left"></i>
+                Назад
+            </button>
+            <div class="games-title">
+                <h1>🎮 Мини-игры</h1>
+                <div class="games-currency">
+                    <div class="coins-display">
+                        <i class="fas fa-coins"></i>
+                        <span id="gamesCoins">0</span>
+                    </div>
+                    <div class="chips-display">
+                        <i class="fas fa-poker-chip"></i>
+                        <span id="gamesChips">0</span>
+                        <button class="add-chips-btn" id="addChipsBtn">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Табы для категорий игр -->
+        <div class="games-tabs">
+            <button class="tab-btn active" data-category="arcade">
+                <i class="fas fa-gamepad"></i>
+                Аркады
+            </button>
+            <button class="tab-btn" data-category="casino">
+                <i class="fas fa-coins"></i>
+                Казино
+            </button>
+        </div>
+
+        <!-- Список игр - Аркады -->
+        <div class="games-list active" id="arcadeGames">
+            <div class="category-header">
+                <h2><i class="fas fa-gamepad"></i> Аркадные игры</h2>
+                <p class="category-description">Игры на ловкость и стратегию. Для входа нужны коины и 1 фишка</p>
+            </div>
+            
+            <div class="game-card" data-game="tetris">
+                <div class="game-icon">🧩</div>
+                <div class="game-info">
+                    <h3>Тетрис</h3>
+                    <p>Собери 3 линии и получи 10000 коинов</p>
+                    <div class="game-stats">
+                        <span>Вход: 100 коинов + 1 фишка</span>
+                    </div>
+                </div>
+                <button class="play-btn" data-game="tetris">Играть</button>
+            </div>
+
+            <div class="game-card" data-game="xzero">
+                <div class="game-icon">❌⭕</div>
+                <div class="game-info">
+                    <h3>Крестики-Нолики</h3>
+                    <p>Обыграй бота и получи награду</p>
+                    <div class="game-stats">
+                        <span>Вход: 300 коинов + 1 фишка</span>
+                    </div>
+                </div>
+                <button class="play-btn" data-game="xzero">Играть</button>
+            </div>
+
+            <div class="game-card" data-game="2048">
+                <div class="game-icon">🔢</div>
+                <div class="game-info">
+                    <h3>2048</h3>
+                    <p>Собери плитку 128 и получи 10000 коинов</p>
+                    <div class="game-stats">
+                        <span>Вход: 300 коинов + 1 фишка</span>
+                    </div>
+                </div>
+                <button class="play-btn" data-game="2048">Играть</button>
+            </div>
+        </div>
+
+        <!-- Список игр - Казино -->
+        <div class="games-list" id="casinoGames">
+            <div class="category-header">
+                <h2><i class="fas fa-coins"></i> Казино игры</h2>
+                <p class="category-description">Азартные игры на удачу. Только за коины</p>
+            </div>
+            
+            <div class="game-card" data-game="dice">
+                <div class="game-icon">🎲</div>
+                <div class="game-info">
+                    <h3>Кости</h3>
+                    <p>Поставь и выиграй x2</p>
+                    <div class="game-stats">
+                        <span>Ставка: от 10 коинов</span>
+                    </div>
+                </div>
+                <button class="play-btn" data-game="dice">Играть</button>
+            </div>
+
+            <div class="game-card" data-game="slots">
+                <div class="game-icon">🎰</div>
+                <div class="game-info">
+                    <h3>Слоты</h3>
+                    <p>Крути барабаны и выигрывай!</p>
+                    <div class="game-stats">
+                        <span>Ставка: от 10 коинов</span>
+                    </div>
+                </div>
+                <button class="play-btn" data-game="slots">Играть</button>
+            </div>
+
+            <div class="game-card" data-game="blackjack">
+                <div class="game-icon">🃏</div>
+                <div class="game-info">
+                    <h3>Блекджек</h3>
+                    <p>Обыграй дилера и забери коины</p>
+                    <div class="game-stats">
+                        <span>Ставка: от 10 коинов</span>
+                    </div>
+                </div>
+                <button class="play-btn" data-game="blackjack">Играть</button>
+            </div>
+
+            <div class="game-card" data-game="coinflip">
+                <div class="game-icon">🪙</div>
+                <div class="game-info">
+                    <h3>Орёл или Решка</h3>
+                    <p>Выберите сторону и выигрывайте x1.9</p>
+                    <div class="game-stats">
+                        <span>Ставка: от 10 коинов</span>
+                    </div>
+                </div>
+                <button class="play-btn" data-game="coinflip">Играть</button>
+            </div>
+        </div>
+
+        <!-- Модальное окно для игр -->
+        <div class="game-modal" id="gameModal">
+            <div class="game-modal-content">
+                <div class="game-modal-header">
+                    <h2 id="modalGameTitle">Игра</h2>
+                    <button class="close-game-btn">&times;</button>
+                </div>
+                <div class="game-modal-body" id="gameModalBody">
+                    <!-- Здесь будет контент конкретной игры -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно магазина фишек -->
+        <div class="chips-modal" id="chipsModal">
+            <div class="chips-modal-content">
+                <div class="chips-modal-header">
+                    <h2><i class="fas fa-poker-chip"></i> Магазин фишек</h2>
+                    <button class="close-chips-btn">&times;</button>
+                </div>
+                <div class="chips-modal-body">
+                    <!-- Блок баланса -->
+                    <div class="balance-info-cards">
+                        <div class="balance-card chips">
+                            <div class="balance-label">
+                                <i class="fas fa-poker-chip"></i>
+                                Ваши фишки
+                            </div>
+                            <div class="balance-value" id="modalChipsCount">0</div>
+                        </div>
+                        <div class="balance-card coins">
+                            <div class="balance-label">
+                                <i class="fas fa-coins"></i>
+                                Ваши коины
+                            </div>
+                            <div class="balance-value" id="modalCoinsCount">0</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Информация о системе -->
+                    <div class="chips-system-info">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Ежедневно
+                                </div>
+                                <div class="info-value highlight">+5 фишек</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-box"></i>
+                                    Максимум
+                                </div>
+                                <div class="info-value">20 фишек</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-gamepad"></i>
+                                    Использование
+                                </div>
+                                <div class="info-value">1 фишка/игра</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-arcade"></i>
+                                    Для игр
+                                </div>
+                                <div class="info-value">Только аркады</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Пакеты фишек -->
+                    <div class="packages-title">Выберите пакет фишек:</div>
+                    <div class="chips-packages">
+                        <!-- Пакет 1 фишка -->
+                        <div class="chips-package" data-amount="1" data-price="1000">
+                            <div class="chips-badge">1</div>
+                            <div class="package-details">
+                                <div class="package-title">
+                                    <span class="chips-count">1 фишка</span>
+                                </div>
+                                <div class="package-description">Базовый набор для одной игры</div>
+                            </div>
+                            <div class="price-section">
+                                <div class="current-price">
+                                    <i class="fas fa-coins"></i>
+                                    <span>1000</span>
+                                </div>
+                            </div>
+                            <button class="buy-btn" data-amount="1">
+                                <i class="fas fa-shopping-cart"></i>
+                                Купить
+                            </button>
+                        </div>
+                        
+                        <!-- Пакет 5 фишек -->
+                        <div class="chips-package featured" data-amount="5" data-price="4000">
+                            <div class="chips-badge">5</div>
+                            <div class="package-details">
+                                <div class="package-title">
+                                    <span class="chips-count">5 фишек</span>
+                                </div>
+                                <div class="package-description">Идеально для нескольких игр</div>
+                                <div class="discount-badge">Экономия 20%</div>
+                            </div>
+                            <div class="price-section">
+                                <div class="original-price">5000 коинов</div>
+                                <div class="current-price">
+                                    <i class="fas fa-coins"></i>
+                                    <span>4000</span>
+                                </div>
+                            </div>
+                            <button class="buy-btn" data-amount="5">
+                                <i class="fas fa-bolt"></i>
+                                Популярный
+                            </button>
+                        </div>
+                        
+                        <!-- Пакет 10 фишек -->
+                        <div class="chips-package" data-amount="10" data-price="7000">
+                            <div class="chips-badge">10</div>
+                            <div class="package-details">
+                                <div class="package-title">
+                                    <span class="chips-count">10 фишек</span>
+                                </div>
+                                <div class="package-description">Для активных игроков</div>
+                                <div class="discount-badge">Экономия 30%</div>
+                            </div>
+                            <div class="price-section">
+                                <div class="original-price">10000 коинов</div>
+                                <div class="current-price">
+                                    <i class="fas fa-coins"></i>
+                                    <span>7000</span>
+                                </div>
+                            </div>
+                            <button class="buy-btn" data-amount="10">
+                                <i class="fas fa-crown"></i>
+                                Выгодно
+                            </button>
+                        </div>
+                        
+                        <!-- Пакет 15 фишек -->
+                        <div class="chips-package" data-amount="15" data-price="10000">
+                            <div class="chips-badge">15</div>
+                            <div class="package-details">
+                                <div class="package-title">
+                                    <span class="chips-count">15 фишек</span>
+                                </div>
+                                <div class="package-description">Максимальный запас</div>
+                                <div class="discount-badge">Экономия 33%</div>
+                            </div>
+                            <div class="price-section">
+                                <div class="original-price">15000 коинов</div>
+                                <div class="current-price">
+                                    <i class="fas fa-coins"></i>
+                                    <span>10000</span>
+                                </div>
+                            </div>
+                            <button class="buy-btn" data-amount="15">
+                                <i class="fas fa-gem"></i>
+                                Премиум
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Подвал -->
+                    <div class="chips-footer">
+                        <p>
+                            <i class="fas fa-info-circle"></i>
+                            Фишки обновляются ежедневно в 00:00. Максимальное количество: 20.
+                            Для входа в аркадные игры требуется 1 фишка.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Звуки -->
+    <audio id="diceSound" src="sounds/dice-roll.mp3" preload="auto"></audio>
+
+    <!-- Скрипты -->
+    <script src="script.js"></script>
+    <script src="dice.js"></script>
+    <script src="tetris.js"></script>
+    <script src="xzero.js"></script>
+    <script src="slots.js"></script>
+    <!-- Новые игры -->
+    <script src="2048.js"></script>
+    <script src="blackjack.js"></script>
+    <script src="coinflip.js"></script>
+</body>
+</html>

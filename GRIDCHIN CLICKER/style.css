@@ -1,0 +1,1500 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+    touch-action: manipulation;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    position: relative;
+}
+
+/* Верхняя панель */
+.top-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Кнопка настроек */
+.settings-btn-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.settings-btn {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    border: none;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    font-size: 1.2rem;
+}
+
+.settings-btn:hover {
+    transform: scale(1.05);
+}
+
+.settings-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
+}
+
+/* Строка с валютой */
+.currency-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.coins-counter {
+    flex: 1;
+    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    padding: 12px 20px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+}
+
+.coins-counter i {
+    font-size: 1.6rem;
+}
+
+.gems-counter {
+    flex: 1;
+    background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+    padding: 10px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.gems-counter i {
+    color: #ffffff;
+    font-size: 1.2rem;
+}
+
+/* НОВЫЙ СЧЁТЧИК PASS TOKENS */
+.pass-tokens-counter {
+    flex: 1;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    padding: 10px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+.pass-tokens-counter i {
+    color: #ffffff;
+    font-size: 1.2rem;
+}
+
+/* Строка с прогресс барами */
+.progress-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.energy-bar, .skin-progress {
+    background: rgba(255, 255, 255, 0.1);
+    height: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.energy-fill, .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+    width: 100%;
+    transition: width 0.3s ease;
+}
+
+.energy-bar span, .skin-progress span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.skin-progress .progress-fill {
+    background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+}
+
+/* Контейнер монеты */
+.coin-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: 10px 0;
+}
+
+.coin {
+    width: 250px;
+    height: 250px;
+    cursor: pointer;
+    transition: transform 0.1s;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+    -webkit-user-drag: none;
+    position: relative;
+    z-index: 5;
+}
+
+.coin:active {
+    transform: scale(0.95);
+}
+
+/* Эффект клика */
+.click-effect {
+    position: absolute;
+    pointer-events: none;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fbbf24;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    white-space: nowrap;
+    user-select: none;
+    animation: floatUp 0.8s forwards cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0px) scale(1);
+        opacity: 1;
+        color: #fbbf24;
+    }
+    50% {
+        transform: translateY(-20px) scale(1.1);
+        opacity: 0.8;
+        color: #ffd700;
+    }
+    100% {
+        transform: translateY(-50px) scale(0.8);
+        opacity: 0;
+        color: #ffaa00;
+    }
+}
+
+/* Статистика */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 20px;
+    margin: 10px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.stat-item span {
+    display: block;
+}
+
+.stat-item span:first-child {
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+}
+
+.stat-item span:last-child {
+    color: #fbbf24;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* =========================================== */
+/* РЯД GRIDCHIN PASS И БИРЖА */
+/* =========================================== */
+
+.pass-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    margin-bottom: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    gap: 15px;
+    flex-wrap: nowrap;
+    min-height: 65px;
+}
+
+.pass-btn, .exchange-btn {
+    height: 52px;
+    min-width: 160px;
+    padding: 0 24px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.pass-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+}
+
+.exchange-btn {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: white;
+}
+
+.pass-btn i, .exchange-btn i {
+    font-size: 1.3rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.pass-btn span, .exchange-btn span {
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.pass-btn::before, .exchange-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.7s;
+}
+
+.pass-btn:hover::before, .exchange-btn:hover::before {
+    left: 100%;
+}
+
+.pass-btn:hover, .exchange-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.pass-btn:active, .exchange-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.1s ease;
+}
+
+/* Нижнее меню */
+.bottom-menu {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    margin-top: auto;
+    margin-bottom: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    position: relative;
+    z-index: 10;
+}
+
+.menu-btn {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    border: none;
+    color: white;
+    padding: 14px 10px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 70px;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.25);
+    font-size: 0.95rem;
+}
+
+.menu-btn i {
+    font-size: 1.4rem;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+}
+
+.menu-btn span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.menu-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+}
+
+.menu-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Модальные окна */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    width: 90%;
+    max-width: 420px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    transform: rotate(90deg) scale(1.1);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.close-btn:active {
+    transform: rotate(90deg) scale(0.95);
+}
+
+.modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Адаптивность */
+@media (max-width: 450px) {
+    .coin {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .currency-row {
+        flex-direction: column;
+    }
+    
+    .coins-counter, .gems-counter, .pass-tokens-counter {
+        width: 100%;
+        font-size: 1.2rem;
+        padding: 10px;
+    }
+    
+    .settings-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+    }
+    
+    .menu-btn {
+        width: 65px;
+        padding: 12px 8px;
+    }
+    
+    .menu-btn i {
+        font-size: 1.3rem;
+    }
+    
+    .menu-btn span {
+        font-size: 0.75rem;
+    }
+    
+    .pass-btn, .exchange-btn {
+        height: 48px;
+        min-width: 145px;
+        padding: 0 20px;
+        font-size: 1rem;
+        border-radius: 12px;
+    }
+    
+    .pass-btn i, .exchange-btn i {
+        font-size: 1.2rem;
+    }
+    
+    .pass-btn span, .exchange-btn span {
+        font-size: 1rem;
+    }
+    
+    .pass-row {
+        padding: 8px 12px;
+        gap: 12px;
+        min-height: 60px;
+        border-radius: 14px;
+    }
+    
+    .modal-content {
+        max-width: 380px;
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .pass-btn, .exchange-btn {
+        height: 46px;
+        min-width: 135px;
+        padding: 0 16px;
+        font-size: 0.95rem;
+        border-radius: 12px;
+        gap: 10px;
+    }
+    
+    .pass-btn i, .exchange-btn i {
+        font-size: 1.1rem;
+    }
+    
+    .pass-btn span, .exchange-btn span {
+        font-size: 0.95rem;
+    }
+    
+    .pass-row {
+        padding: 8px 10px;
+        gap: 10px;
+        min-height: 58px;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 350px) {
+    .pass-btn, .exchange-btn {
+        height: 44px;
+        min-width: 125px;
+        padding: 0 14px;
+        font-size: 0.9rem;
+        border-radius: 11px;
+        gap: 8px;
+    }
+    
+    .pass-btn i, .exchange-btn i {
+        font-size: 1rem;
+    }
+    
+    .pass-btn span, .exchange-btn span {
+        font-size: 0.9rem;
+    }
+    
+    .pass-row {
+        padding: 6px 8px;
+        gap: 8px;
+        min-height: 56px;
+        border-radius: 11px;
+    }
+}
+
+/* Анимации */
+@keyframes coinPulse {
+    0% { 
+        transform: scale(1); 
+        filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+    }
+    50% { 
+        transform: scale(1.05); 
+        filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.7));
+    }
+    100% { 
+        transform: scale(1); 
+        filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+    }
+}
+
+.coin-pulse {
+    animation: coinPulse 2s infinite;
+}
+
+/* Стили для элементов магазина */
+.shop-item, .skin-item, .achievement-item {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shop-item:hover, .skin-item:hover, .achievement-item:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.shop-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.shop-item-title {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #fbbf24;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.shop-item-price {
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3);
+}
+
+.shop-item-description {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+
+.buy-btn {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 700;
+    width: 100%;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);
+}
+
+.buy-btn:disabled {
+    background: #64748b;
+    cursor: not-allowed;
+    opacity: 0.7;
+    box-shadow: none;
+}
+
+.buy-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.buy-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.promocode-input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: 2px solid #4f46e5;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.promocode-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.promocode-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    border: none;
+    color: white;
+    padding: 14px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 700;
+    width: 100%;
+    font-size: 1.05rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.25);
+}
+
+.promocode-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+}
+
+.promocode-btn:active {
+    transform: translateY(0);
+}
+
+/* Стили для гем-анимаций */
+.gem-reward-animation {
+    position: fixed;
+    bottom: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #8b5cf6;
+    text-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+    z-index: 3000;
+    pointer-events: none;
+    text-align: center;
+    animation: gemFloat 1.5s ease-out forwards;
+}
+
+@keyframes gemFloat {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -100px) scale(1.2);
+    }
+}
+
+.gem-reward-animation .gem-text {
+    font-size: 1.3rem;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+/* Уведомления */
+.notification {
+    position: fixed;
+    z-index: 2000;
+    transform: translateX(400px);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 320px;
+    backdrop-filter: blur(15px);
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+/* Стили для оффлайн-уведомления */
+.offline-notification {
+    border-color: #3b82f6;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.97) 0%, rgba(15, 23, 42, 0.97) 100%);
+}
+
+.offline-notification .notification-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.6rem;
+    background: rgba(59, 130, 246, 0.25);
+    border: 2px solid #3b82f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.offline-notification .notification-text {
+    flex: 1;
+}
+
+.offline-notification .notification-text div {
+    color: #3b82f6;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.offline-time {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    margin: 6px 0;
+}
+
+.offline-mining {
+    color: #fbbf24;
+    font-size: 0.95rem;
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+.offline-energy {
+    color: #3b82f6;
+    font-size: 0.95rem;
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+/* Скроллбар */
+.modal-body::-webkit-scrollbar {
+    width: 10px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    margin: 5px 0;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    border-radius: 5px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+}
+
+/* Эффекты выделения для важных элементов */
+.highlight {
+    position: relative;
+    animation: highlight-pulse 2s infinite;
+}
+
+@keyframes highlight-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+    }
+}
+
+/* Гладкая анимация загрузки */
+.fade-in {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================== */
+/* СТИЛИ ДЛЯ PASS - ОБНОВЛЁННЫЕ ДЛЯ FREE/PREMIUM */
+/* =========================================== */
+
+/* Заголовок Pass */
+.premium-badge {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-left: 10px;
+    text-transform: uppercase;
+}
+
+/* Кнопка покупки Premium Pass */
+.buy-premium-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    margin: 15px 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1rem;
+}
+
+.buy-premium-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4);
+}
+
+.buy-premium-btn:active {
+    transform: translateY(0);
+}
+
+/* Заблокированный Premium Pass */
+.premium-locked {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 2px solid rgba(245, 158, 11, 0.3);
+    margin-bottom: 20px;
+}
+
+.premium-lock-icon {
+    font-size: 3rem;
+    color: #f59e0b;
+    margin-bottom: 20px;
+}
+
+.premium-locked h3 {
+    color: #fbbf24;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.premium-locked p {
+    color: #cbd5e1;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Фичи Premium Pass */
+.premium-features {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.premium-features h4 {
+    color: #fbbf24;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.premium-features ul {
+    list-style: none;
+    padding: 0;
+}
+
+.premium-features li {
+    color: #cbd5e1;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.premium-features li i {
+    color: #10b981;
+}
+
+/* Информационный бокс */
+.pass-info-box {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pass-info-box h3 {
+    color: #fbbf24;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pass-info-box p {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.pass-info-box.premium {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.pass-info-box.premium h3 {
+    color: #f59e0b;
+}
+
+/* Статистика в Pass */
+.pass-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.pass-stats .stat-item {
+    text-align: center;
+    padding: 10px 15px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    min-width: 100px;
+}
+
+.pass-stats .stat-item.premium {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.stat-label {
+    color: #94a3b8;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    color: #fbbf24;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.pass-stats .stat-item.premium .stat-value {
+    color: #f59e0b;
+}
+
+/* Вкладки Pass */
+.pass-tabs {
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 5px;
+    margin-bottom: 20px;
+}
+
+.pass-tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.pass-tab-btn.active {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+}
+
+.pass-tab-content {
+    display: none;
+}
+
+.pass-tab-content.active {
+    display: block;
+}
+
+/* Списки квестов и наград */
+.quests-list, .rewards-list {
+    margin-bottom: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* Элементы квестов */
+.pass-quest-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.pass-quest-item.completed {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.2);
+}
+
+.pass-quest-item.claimed {
+    opacity: 0.7;
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.quest-number {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.quest-icon {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.quest-content {
+    flex: 1;
+    text-align: left;
+}
+
+.quest-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.quest-title {
+    font-weight: bold;
+    font-size: 1rem;
+    color: white;
+}
+
+.quest-status {
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 10px;
+}
+
+.quest-status.completed {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+}
+
+.quest-status.in-progress {
+    background: rgba(59, 130, 246, 0.2);
+    color: #3b82f6;
+}
+
+.quest-description {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.quest-progress {
+    margin-bottom: 5px;
+}
+
+.quest-progress .progress-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.quest-progress .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+    transition: width 0.3s ease;
+}
+
+.quest-progress .progress-text {
+    text-align: right;
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+/* Элементы наград */
+.pass-reward-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.pass-reward-item.claimed {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.2);
+    opacity: 0.7;
+}
+
+.pass-reward-item.available {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.2);
+    animation: pulse 2s infinite;
+}
+
+.pass-reward-item.locked {
+    opacity: 0.6;
+}
+
+.pass-reward-item.premium {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.pass-reward-item.premium-locked {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.3);
+    opacity: 0.5;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.reward-number {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.pass-reward-item.premium .reward-number {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.reward-icon {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.pass-reward-item.available .reward-icon,
+.pass-reward-item.premium .reward-icon {
+    background: rgba(59, 130, 246, 0.2);
+    border: 2px solid #3b82f6;
+}
+
+.pass-reward-item.premium .reward-icon {
+    background: rgba(245, 158, 11, 0.2);
+    border: 2px solid #f59e0b;
+}
+
+.reward-content {
+    flex: 1;
+    text-align: left;
+}
+
+.reward-description {
+    font-weight: bold;
+    font-size: 1rem;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.pass-reward-item.premium .reward-description {
+    color: #fbbf24;
+}
+
+.claim-reward-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.claim-reward-btn.premium {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.claim-reward-btn:active {
+    transform: scale(0.98);
+}
+
+.reward-status {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.reward-status.claimed {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+}
+
+.reward-status.locked {
+    background: rgba(148, 163, 184, 0.2);
+    color: #94a3b8;
+}
+
+.reward-status.premium-locked {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Кнопка "Забрать все" */
+.claim-all-btn {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    border: none;
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1rem;
+}
+
+.claim-all-btn.premium {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.claim-all-btn:active {
+    transform: scale(0.98);
+}
+
+.claim-all-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+}
+
+.claim-all-btn.premium:hover {
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4);
+}
+
+/* Футер Pass */
+.pass-footer {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pass-footer p {
+    margin-bottom: 8px;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pass-footer p:last-child {
+    margin-bottom: 0;
+}
+
+.pass-footer i {
+    color: #fbbf24;
+}
+
+/* Уведомления Pass */
+.pass-notification {
+    position: fixed;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 2000;
+    max-width: 300px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pass-notification.error {
+    border: 2px solid #ef4444;
+}
+
+.pass-notification.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+.notification-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pass-notification.error .notification-icon {
+    background: rgba(239, 68, 68, 0.2);
+    border: 2px solid #ef4444;
+}
+
+.notification-text {
+    flex: 1;
+}
+
+.notification-text div {
+    color: white;
+    font-weight: bold;
+}
+
+.pass-notification.error .notification-text div {
+    color: #ef4444;
+}
+
+.notification-details {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    margin-top: 4px;
+}

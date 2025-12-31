@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GRIDCHIN CLICKER</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Верхняя панель -->
+        <div class="top-panel">
+            <div class="settings-btn-container">
+                <button class="settings-btn" id="settingsBtn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+            
+            <!-- Счётчики валют -->
+            <div class="currency-row">
+                <div class="coins-counter">
+                    <i class="fas fa-coins"></i>
+                    <span id="coins">0</span>
+                </div>
+                <div class="gems-counter">
+                    <i class="fas fa-gem"></i>
+                    <span id="gems">0</span>
+                </div>
+                <div class="pass-tokens-counter">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span id="passTokens">0</span>
+                </div>
+            </div>
+            
+            <!-- Прогресс бары -->
+            <div class="progress-row">
+                <div class="energy-bar">
+                    <div class="energy-fill" id="energyFill"></div>
+                    <span id="energyText">1000/1000</span>
+                </div>
+                <div class="skin-progress">
+                    <div class="progress-fill" id="skinProgress"></div>
+                    <span>След. скин: <span id="nextSkin">1000</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Монета -->
+        <div class="coin-container">
+            <img src="images/coin-default.png" alt="Монета" id="coin" class="coin">
+            <div class="click-effect" id="clickEffect"></div>
+        </div>
+
+        <!-- Статистика кликов -->
+        <div class="stats">
+            <div class="stat-item">
+                <span>Кликов: <span id="totalClicks">0</span></span>
+            </div>
+            <div class="stat-item">
+                <span>За клик: +<span id="clickValue">1</span></span>
+            </div>
+            <div class="stat-item">
+                <span>Майнинг: +<span id="miningValue">0</span>/сек</span>
+            </div>
+        </div>
+
+        <!-- Ряд GRIDCHIN Pass и Биржа -->
+        <div class="pass-row">
+            <button class="pass-btn" id="passBtn">
+                <i class="fas fa-crown"></i>
+                <span>GRIDCHIN Pass</span>
+            </button>
+            <button class="exchange-btn" id="exchangeBtn">
+                <i class="fas fa-chart-line"></i>
+                <span>Биржа</span>
+            </button>
+        </div>
+
+        <!-- Нижнее меню -->
+        <div class="bottom-menu">
+            <button class="menu-btn" id="shopBtn">
+                <i class="fas fa-store"></i>
+                <span>Магазин</span>
+            </button>
+            <button class="menu-btn" id="skinsBtn">
+                <i class="fas fa-palette"></i>
+                <span>Скины</span>
+            </button>
+            <button class="menu-btn" id="gamesBtn">
+                <i class="fas fa-gamepad"></i>
+                <span>Игры</span>
+            </button>
+            <button class="menu-btn" id="questsBtn">
+                <i class="fas fa-tasks"></i>
+                <span>Задания</span>
+            </button>
+            <button class="menu-btn" id="achievementsBtn">
+                <i class="fas fa-trophy"></i>
+                <span>Достижения</span>
+            </button>
+            <!-- Новая кнопка Колеса Фортуны -->
+            <button class="menu-btn" id="wheelBtn">
+                <i class="fas fa-redo"></i>
+                <span>Колесо</span>
+            </button>
+        </div>
+
+        <!-- Модальные окна -->
+        <div class="modal" id="shopModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Магазин</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body" id="shopContent">
+                    <!-- Динамически загружается из shop.js -->
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="skinsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Скины</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body" id="skinsContent">
+                    <!-- Динамически загружается из skins.js -->
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="achievementsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Достижения</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body" id="achievementsContent">
+                    <!-- Динамически загружается из achievements.js -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Ежедневная награда -->
+        <div class="modal" id="dailyModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Ежедневная награда</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body" id="dailyContent">
+                    <!-- Динамически загружается из daily.js -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Ежедневные задания -->
+        <div class="modal" id="questsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Ежедневные задания</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body" id="questsContent">
+                    <!-- Динамически загружается из quests.js -->
+                </div>
+            </div>
+        </div>
+
+        <!-- GRIDCHIN Pass -->
+        <div class="modal" id="passModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>GRIDCHIN Pass</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body" id="passContent">
+                    <!-- Динамически загружается из pass.js -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Настройки (Импорт/Экспорт) -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Настройки</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body" id="settingsContent">
+                    <!-- Динамически загружается из settings.js -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно Колеса Фортуны (будет создаваться динамически) -->
+    </div>
+
+    <!-- Аудио -->
+    <audio id="clickSound" src="sounds/coin-click.mp3" preload="auto"></audio>
+    <!-- Новый звук кашель -->
+    <audio id="coughSound" src="sounds/cashell.mp3" preload="auto" style="display: none;"></audio>
+    <!-- Фоновая музыка -->
+    <audio id="backgroundMusic" loop style="display: none;">
+        <source src="sounds/background-music.mp3" type="audio/mpeg">
+        <source src="sounds/bg-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Скрипты -->
+    <script src="script.js"></script>
+    <script src="shop.js"></script>
+    <script src="skins.js"></script>
+    <script src="achievements.js"></script>
+    <script src="daily.js"></script>
+    <script src="energy.js"></script>
+    <script src="quests.js"></script>
+    <script src="pass.js"></script>
+    <script src="settings.js"></script>
+    <!-- Новый скрипт Колеса Фортуны -->
+    <script src="wheel.js"></script>
+    
+    <script>
+        // ==============================================
+        // СИСТЕМА ФОНОВОЙ МУЗЫКИ
+        // ==============================================
+        
+        class BackgroundMusic {
+            constructor() {
+                this.audio = document.getElementById('backgroundMusic');
+                this.isPlaying = false;
+                this.volume = 0.5;
+                this.initialized = false;
+                
+                this.tracks = [
+                    'sounds/background-music.mp3',
+                    'sounds/bg-music.mp3',
+                    'music/background.mp3',
+                    'music/bg-music.mp3'
+                ];
+                
+                console.log('BackgroundMusic инициализирован');
+            }
+            
+            async init() {
+                if (this.initialized) return;
+                
+                try {
+                    await this.findAndSetTrack();
+                    
+                    this.audio.volume = this.volume;
+                    this.audio.loop = true;
+                    
+                    this.audio.addEventListener('error', (e) => {
+                        console.error('Ошибка воспроизведения музыки:', e);
+                        this.tryNextTrack();
+                    });
+                    
+                    this.initialized = true;
+                    console.log('Фоновая музыка настроена');
+                    
+                } catch (error) {
+                    console.error('Ошибка инициализации музыки:', error);
+                }
+            }
+            
+            async findAndSetTrack() {
+                if (this.audio.src && this.audio.src !== '') {
+                    console.log('Трек уже установлен:', this.audio.src);
+                    return;
+                }
+                
+                for (const track of this.tracks) {
+                    const exists = await this.checkFileExists(track);
+                    if (exists) {
+                        this.audio.src = track;
+                        console.log('Найден трек:', track);
+                        return;
+                    }
+                }
+                
+                this.audio.src = this.tracks[0];
+                console.log('Трек не найден, установлен по умолчанию:', this.tracks[0]);
+            }
+            
+            checkFileExists(url) {
+                return new Promise((resolve) => {
+                    const xhr = new XMLHttpRequest();
+                    xhr.open('HEAD', url);
+                    xhr.onload = () => resolve(xhr.status === 200);
+                    xhr.onerror = () => resolve(false);
+                    xhr.send();
+                });
+            }
+            
+            tryNextTrack() {
+                const currentSrc = this.audio.src;
+                const currentIndex = this.tracks.findIndex(track => 
+                    currentSrc.includes(track.split('/').pop())
+                );
+                
+                const nextIndex = (currentIndex + 1) % this.tracks.length;
+                this.audio.src = this.tracks[nextIndex];
+                
+                console.log('Попытка воспроизвести следующий трек:', this.tracks[nextIndex]);
+                
+                setTimeout(() => {
+                    this.play().catch(() => {
+                        console.log('Не удалось воспроизвести следующий трек');
+                    });
+                }, 500);
+            }
+            
+            async play() {
+                if (!this.initialized) {
+                    await this.init();
+                }
+                
+                try {
+                    await this.audio.play();
+                    this.isPlaying = true;
+                    console.log('Фоновая музыка запущена');
+                    return true;
+                } catch (error) {
+                    console.log('Автовоспроизведение заблокировано. Требуется взаимодействие с пользователем.');
+                    
+                    const resumeOnInteraction = () => {
+                        this.audio.play().then(() => {
+                            console.log('Музыка запущена после взаимодействия');
+                            this.isPlaying = true;
+                        }).catch(() => {
+                            console.log('Не удалось запустить музыку после взаимодействия');
+                        });
+                        
+                        document.removeEventListener('click', resumeOnInteraction);
+                        document.removeEventListener('touchstart', resumeOnInteraction);
+                    };
+                    
+                    document.addEventListener('click', resumeOnInteraction);
+                    document.addEventListener('touchstart', resumeOnInteraction);
+                    
+                    return false;
+                }
+            }
+            
+            pause() {
+                this.audio.pause();
+                this.isPlaying = false;
+                console.log('Фоновая музыка приостановлена');
+            }
+            
+            setVolume(volume) {
+                this.volume = Math.max(0, Math.min(1, volume));
+                this.audio.volume = this.volume;
+                console.log('Громкость музыки установлена:', this.volume);
+            }
+            
+            toggle() {
+                if (this.isPlaying) {
+                    this.pause();
+                } else {
+                    this.play();
+                }
+            }
+        }
+        
+        // ==============================================
+        // ОТЛАДОЧНЫЕ ФУНКЦИИ
+        // ==============================================
+        
+        function debugSkinSystem() {
+            console.log('=== ДЕБАГ СИСТЕМЫ СКИНОВ ===');
+            
+            if (window.SkinsManager) {
+                try {
+                    const skin = window.SkinsManager.getEquippedCoinSkin();
+                    console.log('Текущий скин:', skin);
+                    
+                    const coin = document.getElementById('coin');
+                    console.log('Текущий src монеты:', coin ? coin.src : 'не найден');
+                    console.log('Размеры монеты:', coin ? `${coin.width}x${coin.height}` : 'не найдена');
+                } catch (error) {
+                    console.error('Ошибка дебага:', error);
+                }
+            } else {
+                console.log('SkinsManager не доступен');
+            }
+            
+            console.log('===========================');
+        }
+        
+        function checkAllSkinImages() {
+            console.log('Проверка изображений скинов...');
+            
+            const imagesToCheck = [
+                'images/skin-bored.png',
+                'images/skin-elephant.png',
+                'images/skin-just-marchenko.png',
+                'images/skin-marchenko-old.png',
+                'images/skin-marchenko-new.png',
+                'images/skin-angry-gridchin.png',
+                'images/skin-new-year-gridchin.png'
+            ];
+            
+            for (let i = 1; i <= 10; i++) {
+                imagesToCheck.push(`images/skin-67-frame-${i}.png`);
+            }
+            
+            imagesToCheck.forEach(src => {
+                const img = new Image();
+                img.onload = () => console.log('✓ Загружено:', src);
+                img.onerror = () => console.error('✗ Ошибка:', src);
+                img.src = src;
+            });
+        }
+        
+        // ==============================================
+        // ИНИЦИАЛИЗАЦИЯ
+        // ==============================================
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            window.backgroundMusic = new BackgroundMusic();
+            
+            window.backgroundMusic.play().then(success => {
+                if (success) {
+                    console.log('Фоновая музыка успешно запущена при загрузке');
+                }
+            });
+            
+            window.debugSkinSystem = debugSkinSystem;
+            window.checkAllSkinImages = checkAllSkinImages;
+            
+            window.playBackgroundMusic = () => window.backgroundMusic.play();
+            window.pauseBackgroundMusic = () => window.backgroundMusic.pause();
+            window.toggleBackgroundMusic = () => window.backgroundMusic.toggle();
+            window.setMusicVolume = (volume) => window.backgroundMusic.setVolume(volume);
+            
+            console.log('Системы инициализированы. Используйте в консоли:');
+            console.log('- debugSkinSystem() - информация о скинах');
+            console.log('- checkAllSkinImages() - проверка изображений');
+            console.log('- toggleBackgroundMusic() - вкл/выкл музыку');
+            console.log('- setMusicVolume(0.5) - изменить громкость');
+        });
+        
+        window.addEventListener('error', function(e) {
+            console.error('Глобальная ошибка:', e.message, e.filename, e.lineno);
+        });
+        
+        window.addEventListener('beforeunload', function() {
+            if (window.backgroundMusic) {
+                window.backgroundMusic.pause();
+            }
+        });
+    </script>
+
+    <!-- Кнопка для управления музыкой -->
+    <div style="position: fixed; bottom: 10px; right: 10px; z-index: 1000;">
+        <button id="musicToggleBtn" style="background: #8b5cf6; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; font-size: 18px;">
+            <i class="fas fa-music"></i>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const musicToggleBtn = document.getElementById('musicToggleBtn');
+            if (musicToggleBtn) {
+                musicToggleBtn.addEventListener('click', function() {
+                    if (window.toggleBackgroundMusic) {
+                        window.toggleBackgroundMusic();
+                        const icon = this.querySelector('i');
+                        if (window.backgroundMusic && window.backgroundMusic.isPlaying) {
+                            icon.className = 'fas fa-volume-up';
+                        } else {
+                            icon.className = 'fas fa-volume-mute';
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+
+    <!-- Информация об игре -->
+    <footer style="text-align: center; padding: 10px; color: #888; font-size: 12px;">
+        GRIDCHIN CLICKER &copy; 2024. Все права защищены.
+    </footer>
+</body>
+</html>

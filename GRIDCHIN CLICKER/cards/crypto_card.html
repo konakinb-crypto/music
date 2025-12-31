@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Биржа карточек | GRIDCHIN CLICKER</title>
+    <!-- УБИРАЕМ style.css из основной игры -->
+    <!-- <link rel="stylesheet" href="../style.css"> -->
+    <link rel="stylesheet" href="card_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Базовые стили для этой страницы */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            animation: pageEnter 0.8s ease-out;
+        }
+        
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+            font-size: 1.3rem;
+        }
+        
+        .back-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .back-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .back-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+                top: 15px;
+                left: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .back-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+        }
+        
+        /* Убираем overflow: hidden из body, чтобы можно было скроллить */
+        html, body {
+            overflow-y: auto;
+            height: auto;
+        }
+        
+        /* Стили для скроллбара */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Кнопка назад -->
+    <button class="back-btn" onclick="window.location.href='../index_game.html'">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="card-header">
+            <h1><i class="fas fa-chart-line"></i> Биржа коллекционных карточек</h1>
+            <div class="card-stats">
+                <div class="stat">
+                    <span>Ваш баланс:</span>
+                    <strong id="balance">0</strong>
+                </div>
+                <div class="stat">
+                    <span>Карточек:</span>
+                    <strong id="cardCount">0</strong>
+                </div>
+                <div class="stat">
+                    <span>Общая стоимость:</span>
+                    <strong id="totalValue">0</strong>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Вкладки -->
+        <div class="card-tabs">
+            <button class="card-tab-btn active" data-tab="market">
+                <i class="fas fa-store"></i>
+                <span>Биржа</span>
+            </button>
+            <button class="card-tab-btn" data-tab="inventory">
+                <i class="fas fa-briefcase"></i>
+                <span>Инвентарь</span>
+            </button>
+            <button class="card-tab-btn" data-tab="info">
+                <i class="fas fa-info-circle"></i>
+                <span>Информация</span>
+            </button>
+        </div>
+        
+        <!-- Контент вкладок -->
+        <div class="card-content">
+            <!-- Биржа -->
+            <div class="card-tab-content active" id="marketTab">
+                <div class="market-header">
+                    <h2><i class="fas fa-coins"></i> Доступные карточки для покупки</h2>
+                    <div class="market-filters">
+                        <button class="filter-btn active" data-filter="all">Все</button>
+                        <button class="filter-btn" data-filter="available">Доступные</button>
+                        <button class="filter-btn" data-filter="expensive">Дорогие</button>
+                        <button class="filter-btn" data-filter="cheap">Дешевые</button>
+                    </div>
+                </div>
+                
+                <div class="cards-grid" id="marketCards">
+                    <!-- Карточки будут загружены динамически -->
+                </div>
+                
+                <div class="market-info">
+                    <p><i class="fas fa-exclamation-triangle"></i> <strong>Внимание!</strong> Цены на карточки меняются каждый день автоматически.</p>
+                    <p><i class="fas fa-chart-line"></i> Карточки - это инвестиция. Покупайте дешевле, продавайте дороже!</p>
+                    <p><i class="fas fa-hand-holding-usd"></i> Продать карточки можно в разделе "Инвентарь" по текущей цене.</p>
+                </div>
+            </div>
+            
+            <!-- Инвентарь -->
+            <div class="card-tab-content" id="inventoryTab">
+                <div class="inventory-header">
+                    <h2><i class="fas fa-briefcase"></i> Ваши карточки</h2>
+                    <div class="inventory-actions">
+                        <button class="sell-all-btn" id="sellAllBtn">
+                            <i class="fas fa-money-bill-wave"></i>
+                            Продать все
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="inventory-stats">
+                    <div class="inv-stat">
+                        <span>Всего карточек:</span>
+                        <strong id="invTotalCards">0</strong>
+                    </div>
+                    <div class="inv-stat">
+                        <span>Общая стоимость:</span>
+                        <strong id="invTotalValue">0</strong>
+                    </div>
+                    <div class="inv-stat">
+                        <span>Прибыль/Убыток:</span>
+                        <strong id="invProfit" class="profit">+0</strong>
+                    </div>
+                </div>
+                
+                <div class="cards-grid" id="inventoryCards">
+                    <!-- Карточки из инвентаря будут загружены динамически -->
+                </div>
+                
+                <div class="empty-inventory" id="emptyInventory" style="display: none;">
+                    <div class="empty-icon">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <h3>Инвентарь пуст</h3>
+                    <p>Купите карточки на бирже, чтобы начать инвестировать!</p>
+                    <button class="go-to-market-btn" onclick="switchTab('market')">
+                        <i class="fas fa-store"></i>
+                        Перейти на биржу
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Информация -->
+            <div class="card-tab-content" id="infoTab">
+                <div class="info-container">
+                    <div class="info-section">
+                        <h3><i class="fas fa-question-circle"></i> Как это работает?</h3>
+                        <div class="info-content">
+                            <div class="info-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <strong>Покупка:</strong> На бирже вы можете покупать коллекционные карточки по текущей цене
+                                </div>
+                            </div>
+                            <div class="info-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <strong>Хранение:</strong> Купленные карточки хранятся в вашем инвентаре
+                                </div>
+                            </div>
+                            <div class="info-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <strong>Продажа:</strong> В любой момент вы можете продать карточки по текущей рыночной цене
+                                </div>
+                            </div>
+                            <div class="info-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <strong>Изменение цены:</strong> Цена каждой карточки меняется случайным образом каждый день автоматически
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3><i class="fas fa-lightbulb"></i> Стратегия инвестирования</h3>
+                        <div class="tips">
+                            <div class="tip">
+                                <i class="fas fa-chart-line"></i>
+                                <p><strong>Покупайте на падении:</strong> Следите за ценами и покупайте, когда карточки дешевые</p>
+                            </div>
+                            <div class="tip">
+                                <i class="fas fa-chart-bar"></i>
+                                <p><strong>Продавайте на росте:</strong> Продавайте карточки, когда их цена достигла пика</p>
+                            </div>
+                            <div class="tip">
+                                <i class="fas fa-balance-scale"></i>
+                                <p><strong>Диверсифицируйте:</strong> Не вкладывайте все деньги в один тип карточек</p>
+                            </div>
+                            <div class="tip">
+                                <i class="fas fa-calendar-alt"></i>
+                                <p><strong>Долгосрочные инвестиции:</strong> Иногда выгоднее держать карточки дольше</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3><i class="fas fa-coins"></i> О карточке "Обычный GRIDCHIN"</h3>
+                        <div class="card-details">
+                            <div class="detail-item">
+                                <span>Тип:</span>
+                                <strong>Обычная коллекционная</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>Тираж:</span>
+                                <strong>10,000 штук</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>Ценовой диапазон:</span>
+                                <strong>1 - 400 коинов</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>Изменение цены:</span>
+                                <strong>Ежедневно, автоматическое</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>Редкость:</span>
+                                <strong class="common">Обычная</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно покупки/продажи -->
+    <div class="modal" id="tradeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Покупка карточки</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="tradeContent">
+                <!-- Контент будет загружен динамически -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Скрипты -->
+    <script src="card_script.js"></script>
+</body>
+</html>
